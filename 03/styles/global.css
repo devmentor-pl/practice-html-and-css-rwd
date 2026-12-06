@@ -4,6 +4,16 @@
     box-sizing: border-box;
 }
 
+body {
+    display: grid;
+    grid-template-areas:
+        "p"
+        "t"
+        "v";
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
 .p, .t, .v {
     border: 3px solid transparent;
     min-height: 50px;
@@ -14,13 +24,42 @@
 }
 
 .p {
-    border-color: #ffffba
+    border-color: #ffffba;
+    grid-area: p;
 }
 
 .t {
     border-color: #ffdfba;
+    grid-area: t;
 }
 
 .v {
     border-color: #baffc9;
+    grid-area: v;
 }
+
+/* tablet */
+@media(min-width:600px) {
+    body {
+        grid-template-areas:
+            "p t"
+            "v t";
+            grid-template-columns: minmax(200px, 50%)1fr;
+    }
+}
+
+/* desktop */
+@media(min-width: 1200px) {
+    body {
+        grid-template-areas:
+            "p v"
+            "t t";
+    }
+}
+
+
+
+
+
+/* Layout implemented using named grid areas,
+ based on the course materials. */
