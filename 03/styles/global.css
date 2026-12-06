@@ -20,7 +20,7 @@ body {
 
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .p {
@@ -31,6 +31,10 @@ body {
 .t {
     border-color: #ffdfba;
     grid-area: t;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 20px;
 }
 
 .v {
@@ -44,7 +48,7 @@ body {
         grid-template-areas:
             "p t"
             "v t";
-            grid-template-columns: minmax(200px, 50%)1fr;
+        grid-template-columns: minmax(200px, 50%)1fr;
     }
 }
 
@@ -55,11 +59,17 @@ body {
             "p v"
             "t t";
     }
+
     .p__img {
         aspect-ratio: 16/9;
-        object-fit: coverg;
+        object-fit: cover;
     }
 }
+
+.p__picture {
+    width: 100%;
+}
+
 
 .p__img {
     width: 100%;
@@ -81,6 +91,9 @@ body {
     height: 100%;
 }
 
+/* Wydaje mi się że spełniłem wszystkie wymagania w zadaniu
+Ale nie wiem co mam zrobic z dostępną przestrzenią pod zdjęciem i video
+którą generuje mi długość tekstu. Proszę o feedback :) */
 
 /* Layout implemented using named grid areas,
  based on the course materials. */
