@@ -93,3 +93,17 @@
     margin: 2px;
 
 }
+
+.section__container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.footer__container {
+    display: flex;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+}
