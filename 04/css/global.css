@@ -59,43 +59,78 @@
 .submenu:checked~.submenu__list {
     display: block;
 }
+
 .menu__item--name:focus {
     color: black;
 }
 
 .menu__logo {
-display: inline-block;
-width: 40px;
-height: 35px;
-border-top:5px solid black;
-margin: 5px 0 0 5px;
-position: relative;
--webkit-tap-highlight-color: transparent;
-cursor: pointer;
-transition: transform 0.3s linear;
+    display: inline-block;
+    width: 40px;
+    height: 35px;
+    border-top: 5px solid black;
+    margin: 5px 0 0 5px;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s linear;
 }
 
 .menu__logo::before,
 .menu__logo::after {
-content: '';
-position: absolute;
-width: 100%;
-border-top: 5px solid black;
-top: 0;
-left: 0;
-transform: translateY(10px);
+    content: '';
+    position: absolute;
+    width: 100%;
+    border-top: 5px solid black;
+    top: 0;
+    left: 0;
+    transform: translateY(10px);
 }
 
 .menu__logo::after {
     transform: translateY(25px);
-    transition: 0.3s transform linear ;
+    transition: 0.3s transform linear;
 }
 
-.menu__input:checked + .menu__logo {
-transform: rotate(45deg);
-border-top-color:transparent ;
+.menu__input:checked+.menu__logo {
+    transform: rotate(45deg);
+    border-top-color: transparent;
 }
-.menu__input:checked + .menu__logo::after {
+
+.menu__input:checked+.menu__logo::after {
     transform: rotate(-90deg) translateX(-10px);
+
+}
+
+@media(min-width:768px) {
+    .menu__logo {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .menu>.menu__list {
+        flex-direction: row;
+    }
+   .submenu:checked~.submenu__list {
+    display: none;
+}
+    .menu__item:hover>.submenu__list {
+        display: block;
+    }
+
+    .menu__item {
+        position: relative;
+    }
+
+    .submenu__list {
+        position: absolute;
+        top: 100%;
+        left: -5px;
+        margin: 0;
+    }
+ 
 
 }
