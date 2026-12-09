@@ -98,7 +98,6 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 20px;
 }
 
 .footer__container {
@@ -106,4 +105,24 @@
     padding: 20px;
     justify-content: center;
     align-items: center;
+}
+
+@media(min-width: 800px) {
+    .menu__logo {
+        display:none;
+    }
+   .header__container {
+    flex-direction: row;
+    justify-content: space-between;
+   }
+   .menu {
+    display: block;
+    width: auto;
+   }
+   .menu__list {
+    display: flex;
+   }
+   .section__container {
+    flex-direction: row;
+   }
 }
