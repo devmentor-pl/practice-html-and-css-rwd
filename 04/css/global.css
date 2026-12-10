@@ -1,0 +1,136 @@
+.menu {
+    display: none;
+}
+
+.menu__input:checked~.menu {
+    display: block;
+}
+
+.menu__input {
+    display: none;
+}
+
+.menu__list {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    margin: 20px;
+}
+
+
+
+.menu__item {
+    margin: 5px;
+
+}
+
+.menu__item--name {
+    text-decoration: none;
+    border: 1px solid rgb(175, 172, 172);
+    padding: 15px;
+    border-radius: 3px;
+    background-color: rgb(226, 224, 224);
+    transition: box-shadow 0.3s;
+    display: block;
+    text-align: center;
+    color: black;
+}
+
+.menu__item--name:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    color: black;
+}
+
+.menu>.menu__list {
+    margin: 0;
+}
+
+.submenu {
+    display: none;
+
+}
+
+
+
+.submenu__list {
+    display: none;
+}
+
+.submenu:checked~.submenu__list {
+    display: block;
+}
+
+.menu__item--name:focus {
+    color: black;
+}
+
+.menu__logo {
+    display: inline-block;
+    width: 40px;
+    height: 35px;
+    border-top: 5px solid black;
+    margin: 5px 0 0 5px;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s linear;
+}
+
+.menu__logo::before,
+.menu__logo::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    border-top: 5px solid black;
+    top: 0;
+    left: 0;
+    transform: translateY(10px);
+}
+
+.menu__logo::after {
+    transform: translateY(25px);
+    transition: 0.3s transform linear;
+}
+
+.menu__input:checked+.menu__logo {
+    transform: rotate(45deg);
+    border-top-color: transparent;
+}
+
+.menu__input:checked+.menu__logo::after {
+    transform: rotate(-90deg) translateX(-10px);
+
+}
+
+@media(min-width:768px) {
+    .menu__logo {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .menu>.menu__list {
+        flex-direction: row;
+    }
+   .submenu:checked~.submenu__list {
+    display: none;
+}
+    .menu__item:hover>.submenu__list {
+        display: block;
+    }
+
+    .menu__item {
+        position: relative;
+    }
+
+    .submenu__list {
+        position: absolute;
+        top: 100%;
+        left: -5px;
+        margin: 0;
+    }
+ 
+
+}

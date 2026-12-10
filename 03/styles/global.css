@@ -4,23 +4,96 @@
     box-sizing: border-box;
 }
 
+body {
+    display: grid;
+    grid-template-areas:
+        "p"
+        "t"
+        "v";
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
 .p, .t, .v {
     border: 3px solid transparent;
     min-height: 50px;
 
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .p {
-    border-color: #ffffba
+    border-color: #ffffba;
+    grid-area: p;
 }
 
 .t {
     border-color: #ffdfba;
+    grid-area: t;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 20px;
 }
 
 .v {
     border-color: #baffc9;
+    grid-area: v;
 }
+
+/* tablet */
+@media(min-width:600px) {
+    body {
+        grid-template-areas:
+            "p t"
+            "v t";
+        grid-template-columns: minmax(200px, 50%)1fr;
+    }
+}
+
+/* desktop */
+@media(min-width: 1200px) {
+    body {
+        grid-template-areas:
+            "p v"
+            "t t";
+    }
+
+    .p__img {
+        aspect-ratio: 16/9;
+        object-fit: cover;
+    }
+}
+
+.p__picture {
+    width: 100%;
+}
+
+
+.p__img {
+    width: 100%;
+    height: auto;
+}
+
+.v__container {
+    height: 0;
+    padding-bottom: calc(315/560*100%);
+    position: relative;
+    width: 100%;
+}
+
+.v__video {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Wydaje mi się że spełniłem wszystkie wymagania w zadaniu
+Ale nie wiem co mam zrobic z dostępną przestrzenią pod zdjęciem i video
+którą generuje mi długość tekstu. Proszę o feedback :) */
+
+/* Layout implemented using named grid areas,
+ based on the course materials. */
